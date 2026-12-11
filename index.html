@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Les BDs de Ju</title>
+<style>
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+    display: flex;
+    flex-direction: column;
+    background: #181b22;
+    color: #e2e8f0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+nav {
+    display: flex;
+    gap: 6px;
+    padding: 8px 10px;
+    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    background: #11141a;
+    border-bottom: 1px solid #2a3241;
+}
+nav button {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #222733;
+    color: #94a3b8;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+nav button:hover { color: #f8fafc; }
+nav button.active {
+    background: #3b82f6;
+    border-color: #3b82f6;
+    color: #fff;
+}
+main { flex: 1; position: relative; min-height: 0; }
+iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #181b22;
+    display: none;
+}
+iframe.active { display: block; }
+</style>
+</head>
+<body>
+
+<nav>
+    <button data-target="collec" class="active">📚 Ma collec</button>
+    <button data-target="achat">🛒 Ma liste d'achats</button>
+</nav>
+
+<main>
+    <iframe id="collec" class="active" src="Ma_collec.html" title="Ma collec"></iframe>
+    <iframe id="achat" src="Ma_liste_d'achats.html" title="Ma liste d'achats" loading="lazy"></iframe>
+</main>
+
+<script>
+const buttons = document.querySelectorAll("nav button");
+const frames = document.querySelectorAll("iframe");
+
+function show(id) {
+    buttons.forEach(b => b.classList.toggle("active", b.dataset.target === id));
+    frames.forEach(f => f.classList.toggle("active", f.id === id));
+    try { history.replaceState(null, "", "#" + id); } catch (e) {}
+}
+
+buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.target)));
+
+const start = location.hash.slice(1);
+if (start === "collec" || start === "achat") show(start);
+</script>
+</body>
+</html>

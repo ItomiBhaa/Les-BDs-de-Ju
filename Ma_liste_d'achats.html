@@ -1,0 +1,2745 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>Ma liste d&#39;achats</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    margin: 0;
+
+    padding: 0;
+
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        Helvetica,
+        Arial,
+        sans-serif;
+
+    background: #181b22;
+
+    color: #e2e8f0;
+
+    -webkit-font-smoothing: antialiased;
+}
+
+.container {
+
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 15px;
+}
+
+/* =============================================
+   TITRE
+   ============================================= */
+
+h1 {
+
+    margin: 5px 0 15px 0;
+    color: #f8fafc;
+    letter-spacing: -0.5px;
+    font-size: 1.8em;
+}
+
+/* =============================================
+   RECHERCHE
+   ============================================= */
+
+.search-box {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 110;
+
+    background:
+        rgba(24, 27, 34, 0.92);
+
+    backdrop-filter: blur(10px);
+
+    padding: 12px 0;
+
+    border-bottom:
+        1px solid #2a3241;
+}
+
+.search-container {
+
+    position: relative;
+}
+
+.search-input {
+
+    width: 100%;
+
+    padding:
+        10px 40px 10px 14px;
+
+    border:
+        1px solid #334155;
+
+    border-radius: 8px;
+
+    font-size: 1em;
+
+    background: #222733;
+
+    color: #f8fafc;
+
+    transition: all 0.3s ease;
+}
+
+.search-input::placeholder {
+    color: #64748b;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #a855f7;
+    box-shadow: 0 0 15px rgba(168, 85, 247, 0.25);
+}
+
+.search-clear {
+
+    position: absolute;
+
+    right: 10px;
+
+    top: 50%;
+
+    transform:
+        translateY(-50%);
+
+    border: none;
+
+    background: #334155;
+
+    color: #cbd5e1;
+
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+
+    font-size: 1.1em;
+
+    cursor: pointer;
+
+    display: none;
+
+    align-items: center;
+    justify-content: center;
+}
+
+.search-clear:hover {
+    background: #475569;
+    color: #ffffff;
+}
+
+.search-count {
+
+    margin-top: 6px;
+
+    color: #94a3b8;
+
+    font-size: .85em;
+}
+
+/* =============================================
+   ALPHABET
+   ============================================= */
+
+.alphabet {
+
+    position: sticky;
+
+    top: 75px;
+
+    z-index: 100;
+
+    background:
+        rgba(24, 27, 34, 0.92);
+
+    backdrop-filter: blur(10px);
+
+    border-bottom:
+        1px solid #2a3241;
+
+    padding: 10px 5px;
+
+    text-align: center;
+}
+
+.alphabet a,
+.alphabet span {
+
+    display: inline-block;
+
+    min-width: 30px;
+
+    padding: 5px 3px;
+
+    margin: 2px;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    font-weight: bold;
+
+    border-radius: 6px;
+
+    color: #38bdf8;
+
+    font-size: 0.95em;
+
+    transition: all 0.2s;
+}
+
+.alphabet a:hover {
+
+    background: #38bdf8;
+    color: #181b22;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.4);
+}
+
+.alphabet .disabled {
+
+    color: #334155;
+}
+
+/* =============================================
+   CONTROLES
+   ============================================= */
+
+.controls {
+
+    margin: 15px 0;
+}
+
+.control-button {
+
+    padding: 8px 14px;
+
+    margin-right: 6px;
+
+    border:
+        1px solid #334155;
+
+    border-radius: 8px;
+
+    background: #222733;
+
+    color: #f8fafc;
+
+    cursor: pointer;
+
+    font-size: .9em;
+
+    transition: all 0.2s;
+}
+
+.control-button:hover {
+
+    background: #334155;
+    border-color: #a855f7;
+    color: #a855f7;
+}
+
+/* =============================================
+   PANNEAUX SERIES
+   ============================================= */
+
+.series-panel {
+
+    background: #1f242d;
+
+    margin: 8px 0;
+
+    border:
+        1px solid #2d3542;
+
+    border-radius: 10px;
+
+    scroll-margin-top: 140px;
+
+    transition: border-color 0.2s;
+}
+
+.series-panel:hover {
+    border-color: #3d4655;
+}
+
+.series-panel summary {
+
+    cursor: pointer;
+
+    padding: 12px 14px;
+
+    font-weight: bold;
+
+    list-style: none;
+
+    border-radius: 10px;
+
+    transition: background 0.2s;
+}
+
+.series-panel summary::-webkit-details-marker {
+
+    display: none;
+}
+
+.series-panel summary::before {
+
+    content: "▶";
+
+    display: inline-block;
+
+    width: 22px;
+
+    font-size: .8em;
+
+    color: #a855f7;
+
+    transition: transform 0.2s ease;
+}
+
+.series-panel[open]
+summary::before {
+
+    content: "▼";
+}
+
+.series-panel summary:hover {
+
+    background: #2a3241;
+}
+
+.series-name {
+
+    margin-right: 8px;
+
+    font-size: 1.05em;
+
+    color: #f0f6fc;
+}
+
+.series-count {
+
+    color: #8b949e;
+
+    font-weight: normal;
+
+    font-size: .9em;
+}
+
+/* =============================================
+   ALBUMS
+   ============================================= */
+
+.album-list {
+
+    border-top:
+        1px solid #2d3542;
+
+    padding: 8px;
+
+    background: #151921;
+
+    border-bottom-left-radius: 10px;
+
+    border-bottom-right-radius: 10px;
+}
+
+.album {
+
+    display: flex;
+
+    gap: 12px;
+
+    background: #1f242d;
+
+    padding: 10px;
+
+    margin-bottom: 6px;
+
+    border-radius: 8px;
+
+    border: 1px solid #2d3542;
+}
+
+.album:last-child {
+
+    margin-bottom: 0;
+}
+
+.album img {
+
+    width: 65px;
+
+    height: 98px;
+
+    object-fit: cover;
+
+    border-radius: 6px;
+
+    flex-shrink: 0;
+
+    background: #2d3542;
+}
+
+.album-cover {
+
+    cursor: zoom-in;
+    transition: transform 0.2s;
+}
+
+.album-cover:hover {
+    transform: scale(1.03);
+}
+
+.album-info {
+
+    padding-top: 2px;
+
+    min-width: 0;
+    flex-grow: 1;
+}
+
+.album-title {
+
+    font-weight: bold;
+
+    color: #f0f6fc;
+
+    font-size: 1.02em;
+
+    line-height: 1.4;
+}
+
+.album-meta {
+
+    color: #38bdf8;
+
+    font-size: 0.95em;
+
+    line-height: 1.4;
+
+    margin-top: 3px;
+}
+
+.album-credits {
+
+    color: #8b949e;
+
+    font-size: 0.9em;
+
+    line-height: 1.45;
+
+    margin-top: 4px;
+}
+
+.album-credits strong {
+    color: #c9d1d9;
+}
+
+.album-credits a {
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.album-credits a:hover {
+    text-decoration: underline;
+}
+
+.export-date {
+
+    color: #8b949e;
+
+    font-size: 0.9em;
+
+    line-height: 1.45;
+
+    margin: -8px 0 15px 0;
+}
+
+/* =============================================
+   ZOOM
+   ============================================= */
+
+.image-overlay {
+
+    display: none;
+
+    position: fixed;
+
+    z-index: 1000;
+
+    left: 0;
+
+    top: 0;
+
+    width: 100%;
+
+    height: 100%;
+
+    background:
+        rgba(18, 22, 28, 0.94);
+
+    backdrop-filter: blur(8px);
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    cursor: zoom-out;
+}
+
+.image-overlay img {
+
+    max-width: 95%;
+
+    max-height: 95%;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+
+    box-shadow:
+        0 10px 40px rgba(168, 85, 247, 0.25);
+}
+
+/* =============================================
+   MOBILE (Polices légèrement augmentées)
+   ============================================= */
+
+@media (max-width: 600px) {
+
+    .container {
+
+        padding: 8px;
+    }
+
+    h1 {
+
+        font-size: 1.45em;
+    }
+
+    .search-box {
+
+        padding-top: 6px;
+    }
+    
+    .search-input {
+        font-size: 16px; /* Empêche le zoom automatique sur iOS */
+    }
+
+    .alphabet {
+
+        top: 66px;
+
+        overflow-x: auto;
+
+        white-space: nowrap;
+
+        text-align: left;
+        
+        padding: 6px 4px;
+    }
+
+    .alphabet a,
+    .alphabet span {
+        min-width: 28px;
+        padding: 4px 3px;
+        font-size: 0.95em;
+    }
+
+    .series-panel summary {
+
+        padding:
+            10px 10px;
+    }
+
+    .series-name {
+
+        font-size: 1.15em;
+    }
+
+    .series-count {
+
+        font-size: 0.88em;
+    }
+
+    .album {
+
+        gap: 10px;
+
+        padding: 9px;
+    }
+
+    .album img {
+
+        width: 60px;
+
+        height: 90px;
+    }
+
+    .album-title {
+
+        font-size: 1.15em;
+    }
+
+    .album-meta {
+        font-size: 1.15em;
+    }
+
+    .album-credits {
+
+        font-size: 1.15em;
+
+        line-height: 1.45;
+    }
+
+    .export-date {
+
+        font-size: 1.15em;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Ma liste d&#39;achats</h1>
+<div class="export-date">11/12/2026 @ 22:26:40</div>
+
+<div class="search-box">
+
+<div class="search-container">
+
+<input
+    id="searchInput"
+    class="search-input"
+    type="text"
+    placeholder="Rechercher dans toute la collection..."
+    oninput="filterCollection();">
+
+<button
+    id="searchClear"
+    class="search-clear"
+    onclick="clearSearch();">
+×
+</button>
+
+</div>
+
+<div
+    id="searchCount"
+    class="search-count">&nbsp;&nbsp;
+39 album(s)</div>
+</div>
+<div class="alphabet"><a href="#series-0001">A</a><a href="#series-0004">B</a><a href="#series-0006">C</a><a href="#series-0008">D</a><span class="disabled">E</span><a href="#series-0013">F</a><span class="disabled">G</span><span class="disabled">H</span><span class="disabled">I</span><span class="disabled">J</span><a href="#series-0014">K</a><a href="#series-0015">L</a><a href="#series-0018">M</a><span class="disabled">N</span><a href="#series-0022">O</a><span class="disabled">P</span><span class="disabled">Q</span><a href="#series-0023">R</a><a href="#series-0024">S</a><span class="disabled">T</span><span class="disabled">U</span><a href="#series-0027">V</a><span class="disabled">W</span><span class="disabled">X</span><span class="disabled">Y</span><span class="disabled">Z</span></div>
+<div class="controls">
+
+<button class="control-button"
+        onclick="openAll()">
+Tout ouvrir
+</button>
+
+<button class="control-button"
+        onclick="closeAll()">
+Tout fermer
+</button>
+
+</div>
+
+<details
+    class="series-panel"
+    id="series-0001" open>
+
+<summary>
+
+<span class="series-name">
+Amour, Sexe Et Bigorneaux
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Amour, Sexe Et Bigorneaux  1 09/2003 Marc Pichelin Guillaume Guerse  Magali Arnal Les Requins Marteaux ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Amour, Sexe Et Bigorneaux - 1.jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+1
+</div>
+
+<div class="album-meta">
+09/2003
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Marc Pichelin</div><div><strong>Penciller:</strong> Guillaume Guerse</div><div><strong>Colorist:</strong> Magali Arnal</div><div><strong>Publisher:</strong> Les Requins Marteaux</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+2909590941" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=2909590941" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Amour%2C%20Sexe%20Et%20Bigorneaux%201" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0002" open>
+
+<summary>
+
+<span class="series-name">
+Arq
+</span>
+
+<span
+    class="series-count"
+    data-total-count="3">
+- 3 albums
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Arq Tehos 10 04/2007 Andreas Andreas  Andreas Delcourt ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Arq - 10.jpg"
+    alt="Tehos"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+10 - Tehos
+</div>
+
+<div class="album-meta">
+04/2007
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Andreas</div><div><strong>Penciller:</strong> Andreas</div><div><strong>Colorist:</strong> Andreas</div><div><strong>Publisher:</strong> Delcourt</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782756004457" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782756004457" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Arq%2010%20Tehos" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+<div class="album"
+     data-search="Arq Feu Croisé 9 03/2006 Andreas Andreas  Andreas Delcourt ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Arq - 9.jpg"
+    alt="Feu Croisé"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+9 - Feu Croisé
+</div>
+
+<div class="album-meta">
+03/2006
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Andreas</div><div><strong>Penciller:</strong> Andreas</div><div><strong>Colorist:</strong> Andreas</div><div><strong>Publisher:</strong> Delcourt</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+275600085X" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=275600085X" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Arq%209%20Feu%20Crois%C3%A9" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+<div class="album"
+     data-search="Arq Dorro Zengu 7 03/2003 Andreas Andreas  Andreas Delcourt ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Arq - 7.jpg"
+    alt="Dorro Zengu"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+7 - Dorro Zengu
+</div>
+
+<div class="album-meta">
+03/2003
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Andreas</div><div><strong>Penciller:</strong> Andreas</div><div><strong>Colorist:</strong> Andreas</div><div><strong>Publisher:</strong> Delcourt</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+2847890483" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=2847890483" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Arq%207%20Dorro%20Zengu" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0003" open>
+
+<summary>
+
+<span class="series-name">
+Art of Disney
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Art of Disney Art of Coco 10       ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Art of Disney - 10.jpg"
+    alt="Art of Coco"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+10 - Art of Coco
+</div>
+
+<div class="album-meta">
+
+</div>
+
+<div class="album-credits"><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+1452156433" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=1452156433" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Art%20of%20Disney%2010%20Art%20of%20Coco" target="_blank" rel="noopener">Chercher sur Vinted</a></div><div>Attention moins cher sur <a href="https://www.amazon.es/Art-Coco-John-Lasseter/dp/1452156433/ref=sr_1_6?dib=eyJ2IjoiMSJ9.oCZH1CsNa7yYcfmKOKN1e3w0ZB6h1SEGYEEEpNUroujNaMpHFOVsr6Rf1ZZPt1rV4YtJhEvhBSmzzXmFAzFprHJu57IwEOUoka5RvZtSwm1YdU3mmsK1npkFbbqySUZIhs1EORc4ShNjnZatgKyXG_YUBs8TjTRcbReEoxIca2pnO9A4aEzkJ0mto7UX5mWVEDkFqrFAPaoGY9ObOo4FW6Nd0CnARR5svP8ov4SReKdujELfoznZp6eSEVEnPuFrK8gOaG5EcdeMCi-77n2eDZ0u2AtU4sxzEs-gDbgaW_s.WcKKw1L6sh9lo6AC35C3noGykX0rcX130oDbFLGdRW4&dib_tag=se&keywords=art%2Bof%2Bdisney&qid=1796323011&sr=8-6&ufe=app_do%3Aamzn1.fos.fde3827e-5b32-4544-acac-9bcf8407a6a6&th=1"  target="_blank" rel="noopener">Amazon Espagne</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0004" open>
+
+<summary>
+
+<span class="series-name">
+Bernadette
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Bernadette  1 11/2014 El Don Guillermo El Don Guillermo, Anne Simon, Nine Antico, Estocafich   Les Requins Marteaux ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Bernadette - 1.jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+1
+</div>
+
+<div class="album-meta">
+11/2014
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> El Don Guillermo</div><div><strong>Penciller:</strong> El Don Guillermo, Anne Simon, Nine Antico, Estocafich</div><div><strong>Publisher:</strong> Les Requins Marteaux</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782849611685" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782849611685" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Bernadette%201" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0005" open>
+
+<summary>
+
+<span class="series-name">
+Blueberry
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Blueberry Les Hommes De Non-Justice 2 11/2026 Joann Sfar Christophe Blain   Dargaud ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Blueberry - 2.jpg"
+    alt="Les Hommes De Non-Justice"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+2 - Les Hommes De Non-Justice
+</div>
+
+<div class="album-meta">
+11/2026
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Joann Sfar</div><div><strong>Penciller:</strong> Christophe Blain</div><div><strong>Publisher:</strong> Dargaud</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782205084733" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782205084733" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Blueberry%202%20Les%20Hommes%20De%20Non-Justice" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0006" open>
+
+<summary>
+
+<span class="series-name">
+Colocataires (Les)
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Colocataires (Les) Retour sur investissement 3 02/2008 Sylvain Runberg Christopher  Mathilda Dupuis ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Colocataires (Les) - 3.jpg"
+    alt="Retour sur investissement"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+3 - Retour sur investissement
+</div>
+
+<div class="album-meta">
+02/2008
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Sylvain Runberg</div><div><strong>Penciller:</strong> Christopher</div><div><strong>Colorist:</strong> Mathilda</div><div><strong>Publisher:</strong> Dupuis</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782800139784" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782800139784" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Colocataires%20%28Les%29%203%20Retour%20sur%20investissement" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0007" open>
+
+<summary>
+
+<span class="series-name">
+Conejo frustrado
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Conejo frustrado 3: son multitud 3 01/2018 Mike Bonales Mike Bonales  Mike Bonales dib-buks ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Conejo frustrado - 3.jpg"
+    alt="3: son multitud"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+3 - 3: son multitud
+</div>
+
+<div class="album-meta">
+01/2018
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Mike Bonales</div><div><strong>Penciller:</strong> Mike Bonales</div><div><strong>Colorist:</strong> Mike Bonales</div><div><strong>Publisher:</strong> dib-buks</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9788416507856" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9788416507856" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Conejo%20frustrado%203%203%3A%20son%20multitud" target="_blank" rel="noopener">Chercher sur Vinted</a></div><div><a href="https://www.amazon.es/Conejo-frustrado-son-multitud-Divi%C3%A9rtete/dp/8416507856/ref=sr_1_1?ie=UTF8&qid=1538341776&sr=8-1&keywords=conejo%2Bfrustrado&th=1"  target="_blank" rel="noopener">Chercher sur Amazon España</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0008" open>
+
+<summary>
+
+<span class="series-name">
+Dans les vestiaires
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Dans les vestiaires   06/2020 Timothé Le Boucher Timothé Le Boucher  Timothé Le Boucher La Boîte à Bulles ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Dans les vestiaires - .jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+
+</div>
+
+<div class="album-meta">
+06/2020
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Timothé Le Boucher</div><div><strong>Penciller:</strong> Timothé Le Boucher</div><div><strong>Colorist:</strong> Timothé Le Boucher</div><div><strong>Publisher:</strong> La Boîte à Bulles</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782849533666" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782849533666" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Dans%20les%20vestiaires" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0009" open>
+
+<summary>
+
+<span class="series-name">
+Disney par Glénat
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Disney par Glénat Horrifikland - Une terrifiante aventure de Mickey Mouse 8 01/2019 Lewis Trondheim Alexis Nesme  Alexis Nesme Glénat Disney">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Disney par Glénat - 8.jpg"
+    alt="Horrifikland - Une terrifiante aventure de Mickey Mouse"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+8 - Horrifikland - Une terrifiante aventure de Mickey Mouse
+</div>
+
+<div class="album-meta">
+01/2019
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Lewis Trondheim</div><div><strong>Penciller:</strong> Alexis Nesme</div><div><strong>Colorist:</strong> Alexis Nesme</div><div><strong>Publisher:</strong> Glénat</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782344024638" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782344024638" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Disney%20par%20Gl%C3%A9nat%208%20Horrifikland%20-%20Une%20terrifiante%20aventure%20de%20Mickey%20Mouse" target="_blank" rel="noopener">Chercher sur Vinted</a></div><div>&nbsp;</div><div><strong>Tags:</strong> Disney</div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0010" open>
+
+<summary>
+
+<span class="series-name">
+Donjon Antipodes -
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Donjon Antipodes - Le Village Des Cabanes -9998 11/2026 Lewis Trondheim, Joann Sfar Grégory Panaccione  Walter (1) Delcourt ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Donjon Antipodes - - -9998.jpg"
+    alt="Le Village Des Cabanes"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+-9998 - Le Village Des Cabanes
+</div>
+
+<div class="album-meta">
+11/2026
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Lewis Trondheim, Joann Sfar</div><div><strong>Penciller:</strong> Grégory Panaccione</div><div><strong>Colorist:</strong> Walter (1)</div><div><strong>Publisher:</strong> Delcourt</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782413094951" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782413094951" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Donjon%20Antipodes%20-%20-9998%20Le%20Village%20Des%20Cabanes" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0011" open>
+
+<summary>
+
+<span class="series-name">
+Donjon Monsters
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Donjon Monsters La Dernière Heure 19 09/2026 Lewis Trondheim, Joann Sfar Emmanuel Lemaire  Emmanuel Lemaire Delcourt ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Donjon Monsters - 19.jpg"
+    alt="La Dernière Heure"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+19 - La Dernière Heure
+</div>
+
+<div class="album-meta">
+09/2026
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Lewis Trondheim, Joann Sfar</div><div><strong>Penciller:</strong> Emmanuel Lemaire</div><div><strong>Colorist:</strong> Emmanuel Lemaire</div><div><strong>Publisher:</strong> Delcourt</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782413095019" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782413095019" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Donjon%20Monsters%2019%20La%20Derni%C3%A8re%20Heure" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0012" open>
+
+<summary>
+
+<span class="series-name">
+Donjon Parade
+</span>
+
+<span
+    class="series-count"
+    data-total-count="3">
+- 3 albums
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Donjon Parade Chaos Crescendo 12 06/2025 Lewis Trondheim, Joann Sfar Mathieu Burniat  Mathieu Burniat Delcourt ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Donjon Parade - 12.jpg"
+    alt="Chaos Crescendo"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+12 - Chaos Crescendo
+</div>
+
+<div class="album-meta">
+06/2025
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Lewis Trondheim, Joann Sfar</div><div><strong>Penciller:</strong> Mathieu Burniat</div><div><strong>Colorist:</strong> Mathieu Burniat</div><div><strong>Publisher:</strong> Delcourt</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782413085041" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782413085041" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Donjon%20Parade%2012%20Chaos%20Crescendo" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+<div class="album"
+     data-search="Donjon Parade Micro-Héros 10 03/2025 Lewis Trondheim, Joann Sfar Willy Ohm  Walter (1) Delcourt ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Donjon Parade - 10.jpg"
+    alt="Micro-Héros"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+10 - Micro-Héros
+</div>
+
+<div class="album-meta">
+03/2025
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Lewis Trondheim, Joann Sfar</div><div><strong>Penciller:</strong> Willy Ohm</div><div><strong>Colorist:</strong> Walter (1)</div><div><strong>Publisher:</strong> Delcourt</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782413084952" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782413084952" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Donjon%20Parade%2010%20Micro-H%C3%A9ros" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+<div class="album"
+     data-search="Donjon Parade Nécromancien Pour De Faux 9 03/2025 Lewis Trondheim, Joann Sfar Delaf  Walter (1) Delcourt ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Donjon Parade - 9.jpg"
+    alt="Nécromancien Pour De Faux"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+9 - Nécromancien Pour De Faux
+</div>
+
+<div class="album-meta">
+03/2025
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Lewis Trondheim, Joann Sfar</div><div><strong>Penciller:</strong> Delaf</div><div><strong>Colorist:</strong> Walter (1)</div><div><strong>Publisher:</strong> Delcourt</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782413084945" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782413084945" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Donjon%20Parade%209%20N%C3%A9cromancien%20Pour%20De%20Faux" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0013" open>
+
+<summary>
+
+<span class="series-name">
+Foutoir
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Foutoir   06/2011 Marc Pichelin Guillaume Guerse   Les Requins Marteaux ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Foutoir - .jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+
+</div>
+
+<div class="album-meta">
+06/2011
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Marc Pichelin</div><div><strong>Penciller:</strong> Guillaume Guerse</div><div><strong>Publisher:</strong> Les Requins Marteaux</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782849610916" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782849610916" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Foutoir" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0014" open>
+
+<summary>
+
+<span class="series-name">
+Kairos
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Kairos  INT 11/2015 Ulysse Malassagne Ulysse Malassagne  Ulysse Malassagne Ankama Éditions ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Kairos - INT.jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+INT
+</div>
+
+<div class="album-meta">
+11/2015
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Ulysse Malassagne</div><div><strong>Penciller:</strong> Ulysse Malassagne</div><div><strong>Colorist:</strong> Ulysse Malassagne</div><div><strong>Publisher:</strong> Ankama Éditions</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782359108880" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782359108880" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Kairos%20INT" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0015" open>
+
+<summary>
+
+<span class="series-name">
+La ligne poil
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="La ligne poil         ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/La ligne poil - .jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+
+</div>
+
+<div class="album-meta">
+
+</div>
+
+<div class="album-credits"><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+2808513003" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=2808513003" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=La%20ligne%20poil" target="_blank" rel="noopener">Chercher sur Vinted</a></div><div>Sort le 31 décembre</div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0016" open>
+
+<summary>
+
+<span class="series-name">
+Léonid et Spoutnika
+</span>
+
+<span
+    class="series-count"
+    data-total-count="2">
+- 2 albums
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Léonid et Spoutnika Pour quelques Kopecks de plus 4 04/1993 Yann Philippe Bercovici  Cerise Marsu Productions ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Léonid et Spoutnika - 4.jpg"
+    alt="Pour quelques Kopecks de plus"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+4 - Pour quelques Kopecks de plus
+</div>
+
+<div class="album-meta">
+04/1993
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Yann</div><div><strong>Penciller:</strong> Philippe Bercovici</div><div><strong>Colorist:</strong> Cerise</div><div><strong>Publisher:</strong> Marsu Productions</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+2908462540" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=2908462540" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=L%C3%A9onid%20et%20Spoutnika%204%20Pour%20quelques%20Kopecks%20de%20plus" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+<div class="album"
+     data-search="Léonid et Spoutnika Niet future ! 1 02/1990 Yann Philippe Bercovici  Myriam Willemot Marsu Productions ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Léonid et Spoutnika - 1.jpg"
+    alt="Niet future !"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+1 - Niet future !
+</div>
+
+<div class="album-meta">
+02/1990
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Yann</div><div><strong>Penciller:</strong> Philippe Bercovici</div><div><strong>Colorist:</strong> Myriam Willemot</div><div><strong>Publisher:</strong> Marsu Productions</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+290846201X" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=290846201X" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=L%C3%A9onid%20et%20Spoutnika%201%20Niet%20future%20%21" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0017" open>
+
+<summary>
+
+<span class="series-name">
+Losers sont des perdants (Les)
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Losers sont des perdants (Les)   07/2009 Marc Pichelin Guillaume Guerse   Les Requins Marteaux ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Losers sont des perdants (Les) - .jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+
+</div>
+
+<div class="album-meta">
+07/2009
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Marc Pichelin</div><div><strong>Penciller:</strong> Guillaume Guerse</div><div><strong>Publisher:</strong> Les Requins Marteaux</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782849610794" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782849610794" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Losers%20sont%20des%20perdants%20%28Les%29" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0018" open>
+
+<summary>
+
+<span class="series-name">
+Ma Vie Posthume
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Ma Vie Posthume  INT 09/2021 Hubert Zanzim  Hubert Glénat ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Ma Vie Posthume - INT.jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+INT
+</div>
+
+<div class="album-meta">
+09/2021
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Hubert</div><div><strong>Penciller:</strong> Zanzim</div><div><strong>Colorist:</strong> Hubert</div><div><strong>Publisher:</strong> Glénat</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782344048443" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782344048443" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Ma%20Vie%20Posthume%20INT" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0019" open>
+
+<summary>
+
+<span class="series-name">
+Mégafauna
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Mégafauna Le Livre des délices et des infortunes 2 01/2023 Nicolas Puzenat Nicolas Puzenat  Nicolas Puzenat Sarbacane ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Mégafauna - 2.jpg"
+    alt="Le Livre des délices et des infortunes"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+2 - Le Livre des délices et des infortunes
+</div>
+
+<div class="album-meta">
+01/2023
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Nicolas Puzenat</div><div><strong>Penciller:</strong> Nicolas Puzenat</div><div><strong>Colorist:</strong> Nicolas Puzenat</div><div><strong>Publisher:</strong> Sarbacane</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782377319848" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782377319848" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=M%C3%A9gafauna%202%20Le%20Livre%20des%20d%C3%A9lices%20et%20des%20infortunes" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0020" open>
+
+<summary>
+
+<span class="series-name">
+Midnight Order (The)
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Midnight Order (The)   11/2022 Mathieu Bablet, Isabelle Bauthian, Claire Barbe, Florent Maudoux Allanva, Rours, Titouan Beaulin, Mathieu Bablet, Quentin Rigaud, Sumi, Thomas Rouzière, Claire Fauvel, Daphné Collignon  Mathieu Bablet, , Cathy Fernandez, Séléna Mercier Rue de Sèvres ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Midnight Order (The) - .jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+
+</div>
+
+<div class="album-meta">
+11/2022
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Mathieu Bablet, Isabelle Bauthian, Claire Barbe, Florent Maudoux</div><div><strong>Penciller:</strong> Allanva, Rours, Titouan Beaulin, Mathieu Bablet, Quentin Rigaud, Sumi, Thomas Rouzière, Claire Fauvel, Daphné Collignon</div><div><strong>Colorist:</strong> Mathieu Bablet, , Cathy Fernandez, Séléna Mercier</div><div><strong>Publisher:</strong> Rue de Sèvres</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782810202539" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782810202539" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Midnight%20Order%20%28The%29" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0021" open>
+
+<summary>
+
+<span class="series-name">
+Midnight Tales
+</span>
+
+<span
+    class="series-count"
+    data-total-count="4">
+- 4 albums
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Midnight Tales  4 10/2019 Mathieu Bablet, The NEB studio, Clément Rizzo Mathieu Bablet, The NEB studio, Thomas Gilbert, Neyef, Loïc Sécheresse  Mathieu Bablet, Loïc Sécheresse, Neyef, Thomas Gilbert Ankama Éditions ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Midnight Tales - 4.jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+4
+</div>
+
+<div class="album-meta">
+10/2019
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Mathieu Bablet, The NEB studio, Clément Rizzo</div><div><strong>Penciller:</strong> Mathieu Bablet, The NEB studio, Thomas Gilbert, Neyef, Loïc Sécheresse</div><div><strong>Colorist:</strong> Mathieu Bablet, Loïc Sécheresse, Neyef, Thomas Gilbert</div><div><strong>Publisher:</strong> Ankama Éditions</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9791033509813" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9791033509813" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Midnight%20Tales%204" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+<div class="album"
+     data-search="Midnight Tales  3 05/2019 Mathieu Bablet, Florent Maudoux, Elsa Bordier Baptiste Pagani, Florent Maudoux, Mathieu Bablet, Thomas Rouzière, The NEB studio  Baptiste Pagani, Florent Maudoux, Mathieu Bablet, Thomas Rouzière, The NEB studio Ankama Éditions ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Midnight Tales - 3.jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+3
+</div>
+
+<div class="album-meta">
+05/2019
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Mathieu Bablet, Florent Maudoux, Elsa Bordier</div><div><strong>Penciller:</strong> Baptiste Pagani, Florent Maudoux, Mathieu Bablet, Thomas Rouzière, The NEB studio</div><div><strong>Colorist:</strong> Baptiste Pagani, Florent Maudoux, Mathieu Bablet, Thomas Rouzière, The NEB studio</div><div><strong>Publisher:</strong> Ankama Éditions</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9791033509691" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9791033509691" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Midnight%20Tales%203" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+<div class="album"
+     data-search="Midnight Tales  2 10/2018 Mathieu Bablet, Florent Maudoux, Rebecca Morse Florent Maudoux, Mathieu Bablet, Da Coffee Time, Mathilde Kitteh  Florent Maudoux, Mathieu Bablet, Da Coffee Time, Mathilde Kitteh Ankama Éditions ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Midnight Tales - 2.jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+2
+</div>
+
+<div class="album-meta">
+10/2018
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Mathieu Bablet, Florent Maudoux, Rebecca Morse</div><div><strong>Penciller:</strong> Florent Maudoux, Mathieu Bablet, Da Coffee Time, Mathilde Kitteh</div><div><strong>Colorist:</strong> Florent Maudoux, Mathieu Bablet, Da Coffee Time, Mathilde Kitteh</div><div><strong>Publisher:</strong> Ankama Éditions</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9791033505532" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9791033505532" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Midnight%20Tales%202" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+<div class="album"
+     data-search="Midnight Tales  1 05/2018 Mathieu Bablet, Gax Mathieu Bablet, Guillaume Singelin, Sourya, Gax  Mathieu Bablet, Guillaume Singelin, Sourya, Gax Ankama Éditions ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Midnight Tales - 1.jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+1
+</div>
+
+<div class="album-meta">
+05/2018
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Mathieu Bablet, Gax</div><div><strong>Penciller:</strong> Mathieu Bablet, Guillaume Singelin, Sourya, Gax</div><div><strong>Colorist:</strong> Mathieu Bablet, Guillaume Singelin, Sourya, Gax</div><div><strong>Publisher:</strong> Ankama Éditions</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9791033505419" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9791033505419" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Midnight%20Tales%201" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0022" open>
+
+<summary>
+
+<span class="series-name">
+Ogres-Dieux (Les)
+</span>
+
+<span
+    class="series-count"
+    data-total-count="2">
+- 2 albums
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Ogres-Dieux (Les) Le Grand Homme 3 11/2018 Hubert Bertrand Gatignol   Soleil Productions ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Ogres-Dieux (Les) - 3.jpg"
+    alt="Le Grand Homme"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+3 - Le Grand Homme
+</div>
+
+<div class="album-meta">
+11/2018
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Hubert</div><div><strong>Penciller:</strong> Bertrand Gatignol</div><div><strong>Publisher:</strong> Soleil Productions</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782302072732" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782302072732" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Ogres-Dieux%20%28Les%29%203%20Le%20Grand%20Homme" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+<div class="album"
+     data-search="Ogres-Dieux (Les) Demi-Sang 2 06/2016 Hubert Bertrand Gatignol   Soleil Productions ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Ogres-Dieux (Les) - 2.jpg"
+    alt="Demi-Sang"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+2 - Demi-Sang
+</div>
+
+<div class="album-meta">
+06/2016
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Hubert</div><div><strong>Penciller:</strong> Bertrand Gatignol</div><div><strong>Publisher:</strong> Soleil Productions</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782302048492" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782302048492" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Ogres-Dieux%20%28Les%29%202%20Demi-Sang" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0023" open>
+
+<summary>
+
+<span class="series-name">
+Ralph Azham
+</span>
+
+<span
+    class="series-count"
+    data-total-count="2">
+- 2 albums
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Ralph Azham  INT02 11/2025 Lewis Trondheim Lewis Trondheim  Brigitte Findakly Dupuis ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Ralph Azham - INT02.jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+INT02
+</div>
+
+<div class="album-meta">
+11/2025
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Lewis Trondheim</div><div><strong>Penciller:</strong> Lewis Trondheim</div><div><strong>Colorist:</strong> Brigitte Findakly</div><div><strong>Publisher:</strong> Dupuis</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9791034768844" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9791034768844" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Ralph%20Azham%20INT02" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+<div class="album"
+     data-search="Ralph Azham  INT01 11/2025 Lewis Trondheim Lewis Trondheim  Brigitte Findakly Dupuis ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Ralph Azham - INT01.jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+INT01
+</div>
+
+<div class="album-meta">
+11/2025
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Lewis Trondheim</div><div><strong>Penciller:</strong> Lewis Trondheim</div><div><strong>Colorist:</strong> Brigitte Findakly</div><div><strong>Publisher:</strong> Dupuis</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9791034768837" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9791034768837" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Ralph%20Azham%20INT01" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0024" open>
+
+<summary>
+
+<span class="series-name">
+Satanie
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Satanie  INT 10/2016 Fabien Vehlmann Kerascoët  Kerascoët Soleil Productions ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Satanie - INT.jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+INT
+</div>
+
+<div class="album-meta">
+10/2016
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Fabien Vehlmann</div><div><strong>Penciller:</strong> Kerascoët</div><div><strong>Colorist:</strong> Kerascoët</div><div><strong>Publisher:</strong> Soleil Productions</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782302053861" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782302053861" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Satanie%20INT" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0025" open>
+
+<summary>
+
+<span class="series-name">
+Skins Party
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Skins Party   02/2011 Timothé Le Boucher Timothé Le Boucher  Timothé Le Boucher Manolosanctis ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Skins Party - .jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+
+</div>
+
+<div class="album-meta">
+02/2011
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Timothé Le Boucher</div><div><strong>Penciller:</strong> Timothé Le Boucher</div><div><strong>Colorist:</strong> Timothé Le Boucher</div><div><strong>Publisher:</strong> Manolosanctis</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782359760170" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782359760170" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Skins%20Party" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0026" open>
+
+<summary>
+
+<span class="series-name">
+Sticky Pants
+</span>
+
+<span
+    class="series-count"
+    data-total-count="2">
+- 2 albums
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Sticky Pants Sticky Pants goes on 2 11/2014 Tony Emeriau Xav (1)  Xav (1) Monsieur Pop Corn ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Sticky Pants - 2.jpg"
+    alt="Sticky Pants goes on"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+2 - Sticky Pants goes on
+</div>
+
+<div class="album-meta">
+11/2014
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Tony Emeriau</div><div><strong>Penciller:</strong> Xav (1)</div><div><strong>Colorist:</strong> Xav (1)</div><div><strong>Publisher:</strong> Monsieur Pop Corn</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9791090962057" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9791090962057" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Sticky%20Pants%202%20Sticky%20Pants%20goes%20on" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+<div class="album"
+     data-search="Sticky Pants Ça colle et ça moule les bollocks 1 05/2014 Tony Emeriau Xav (1)  Xav (1) Monsieur Pop Corn ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Sticky Pants - 1.jpg"
+    alt="Ça colle et ça moule les bollocks"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+1 - Ça colle et ça moule les bollocks
+</div>
+
+<div class="album-meta">
+05/2014
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Tony Emeriau</div><div><strong>Penciller:</strong> Xav (1)</div><div><strong>Colorist:</strong> Xav (1)</div><div><strong>Publisher:</strong> Monsieur Pop Corn</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9791090962040" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9791090962040" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Sticky%20Pants%201%20%C3%87a%20colle%20et%20%C3%A7a%20moule%20les%20bollocks" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0027" open>
+
+<summary>
+
+<span class="series-name">
+Vacheries Des Nombrils (Les)
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Vacheries Des Nombrils (Les) Vachement Copines 1 05/2017 Delaf Delaf  BenBK Dupuis ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Vacheries Des Nombrils (Les) - 1.jpg"
+    alt="Vachement Copines"
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+1 - Vachement Copines
+</div>
+
+<div class="album-meta">
+05/2017
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Delaf</div><div><strong>Penciller:</strong> Delaf</div><div><strong>Colorist:</strong> BenBK</div><div><strong>Publisher:</strong> Dupuis</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782800169774" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782800169774" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Vacheries%20Des%20Nombrils%20%28Les%29%201%20Vachement%20Copines" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<details
+    class="series-panel"
+    id="series-0028" open>
+
+<summary>
+
+<span class="series-name">
+Vraie vie (La)
+</span>
+
+<span
+    class="series-count"
+    data-total-count="1">
+- 1 album
+</span>
+
+</summary>
+
+<div class="album-list">
+
+<div class="album"
+     data-search="Vraie vie (La)   02/2016 Thomas Cadène Grégory Mardon  Grégory Mardon Futuropolis ">
+
+<img
+    class="album-cover"
+    src="Ma_liste_d&#39;achats/Vraie vie (La) - .jpg"
+    alt=""
+    onclick="openImage(this.src); "
+    loading="lazy">
+
+<div class="album-info">
+
+<div class="album-title">
+
+</div>
+
+<div class="album-meta">
+02/2016
+</div>
+
+<div class="album-credits"><div><strong>Writer:</strong> Thomas Cadène</div><div><strong>Penciller:</strong> Grégory Mardon</div><div><strong>Colorist:</strong> Grégory Mardon</div><div><strong>Publisher:</strong> Futuropolis</div><div>&nbsp;</div><div><a href="https://www.amazon.fr/s?k=isbn+9782754812085" target="_blank" rel="noopener">Chercher sur amazon</a></div><div><a href="https://www.fnac.com/SearchResult/ResultList.aspx?Search=9782754812085" target="_blank" rel="noopener">Chercher sur la Fnac</a></div><div><a href="https://www.vinted.fr/catalog?search_text=Vraie%20vie%20%28La%29" target="_blank" rel="noopener">Chercher sur Vinted</a></div></div>
+
+</div>
+
+</div>
+
+</div>
+
+</details>
+
+<div
+    class="image-overlay"
+    id="imageOverlay"
+    onclick="closeImage();">
+
+<img
+    id="zoomImage"
+    src=""
+    onclick="event.stopPropagation();">
+
+</div>
+
+
+<script>
+
+/* =============================================
+   ZOOM
+   ============================================= */
+
+function openImage(src) {
+
+    document.getElementById(
+        "zoomImage"
+    ).src = src;
+
+    document.getElementById(
+        "imageOverlay"
+    ).style.display = "flex";
+}
+
+
+function closeImage() {
+
+    document.getElementById(
+        "imageOverlay"
+    ).style.display = "none";
+
+    document.getElementById(
+        "zoomImage"
+    ).src = "";
+}
+
+
+/* =============================================
+   OUVRIR TOUT
+   ============================================= */
+
+function openAll() {
+
+    var panels =
+        document.getElementsByClassName(
+            "series-panel"
+        );
+
+    for (
+        var i = 0;
+        i < panels.length;
+        i++
+    ) {
+
+        if (
+            panels[i].style.display !== "none"
+        ) {
+
+            panels[i].open = true;
+        }
+    }
+}
+
+
+/* =============================================
+   FERMER TOUT
+   ============================================= */
+
+function closeAll() {
+
+    var panels =
+        document.getElementsByClassName(
+            "series-panel"
+        );
+
+    for (
+        var i = 0;
+        i < panels.length;
+        i++
+    ) {
+
+        if (
+            panels[i].style.display !== "none"
+        ) {
+
+            panels[i].open = false;
+        }
+    }
+}
+
+
+/* =============================================
+   NORMALISATION RECHERCHE
+   ============================================= */
+
+function normalizeSearch(text) {
+
+    text = text.toLowerCase();
+
+    if (
+        text.normalize
+    ) {
+
+        text = text.normalize(
+            "NFD"
+        );
+
+        text = text.replace(
+            /[\u0300-\u036f]/g,
+            ""
+        );
+    }
+
+    return text;
+}
+
+
+/* =============================================
+   FILTRE
+   ============================================= */
+
+function filterCollection() {
+
+    var input =
+        document.getElementById(
+            "searchInput"
+        );
+
+    var clear =
+        document.getElementById(
+            "searchClear"
+        );
+
+    var counter =
+        document.getElementById(
+            "searchCount"
+        );
+
+    var search =
+        normalizeSearch(
+            input.value
+        ).trim();
+
+    var panels =
+        document.getElementsByClassName(
+            "series-panel"
+        );
+
+    var totalVisible = 0;
+
+    /* -----------------------------------------
+       Bouton effacer
+       ----------------------------------------- */
+
+    if (
+        search.length > 0
+    ) {
+
+        clear.style.display =
+            "flex";
+
+    } else {
+
+        clear.style.display =
+            "none";
+    }
+
+    /* -----------------------------------------
+       Séries
+       ----------------------------------------- */
+
+    for (
+        var i = 0;
+        i < panels.length;
+        i++
+    ) {
+
+        var panel = panels[i];
+
+        var albums =
+            panel.getElementsByClassName(
+                "album"
+            );
+
+        var visibleAlbums = 0;
+
+        /* -------------------------------------
+           Albums
+           ------------------------------------- */
+
+        for (
+            var j = 0;
+            j < albums.length;
+            j++
+        ) {
+
+            var album = albums[j];
+
+            var text =
+                normalizeSearch(
+                    album.getAttribute(
+                        "data-search"
+                    ) || ""
+                );
+
+            var match =
+                search === "" ||
+                text.indexOf(search) >= 0;
+
+            if (match) {
+
+                album.style.display = "";
+
+                visibleAlbums++;
+
+                totalVisible++;
+
+            } else {
+
+                album.style.display = "none";
+            }
+        }
+
+        /* -------------------------------------
+           Nombre d'albums dans la série
+           ------------------------------------- */
+
+        var count =
+            panel.getElementsByClassName(
+                "series-count"
+            )[0];
+
+        if (count) {
+
+            if (search === "") {
+
+                var originalCount =
+                    parseInt(
+                        count.getAttribute(
+                            "data-total-count"
+                        ),
+                        10
+                    );
+
+                count.textContent =
+                    "- " +
+                    originalCount +
+                    " album" +
+                    (
+                        originalCount === 1
+                        ? ""
+                        : "s"
+                    );
+
+            } else {
+
+                count.textContent =
+                    "- " +
+                    visibleAlbums +
+                    " album" +
+                    (
+                        visibleAlbums === 1
+                        ? ""
+                        : "s"
+                    );
+            }
+        }
+
+        /* -------------------------------------
+           Affichage de la série
+           ------------------------------------- */
+
+        if (
+            visibleAlbums > 0
+        ) {
+
+            panel.style.display = "";
+
+            if (
+                search !== ""
+            ) {
+
+                panel.open = true;
+            }
+
+        } else {
+
+            panel.style.display = "none";
+
+            panel.open = false;
+        }
+    }
+
+    /* -----------------------------------------
+       Compteur général
+       ----------------------------------------- */
+
+    if (
+        search === ""
+    ) {
+
+        counter.textContent =
+            39 + " album(s)";
+        
+    } else {
+
+        counter.textContent =
+            totalVisible +
+            " album" +
+            (
+                totalVisible === 1
+                ? ""
+                : "s"
+            ) +
+            " trouvé" +
+            (
+                totalVisible === 1
+                ? ""
+                : "s"
+            );
+    }
+}
+
+
+/* =============================================
+   EFFACER LA RECHERCHE
+   ============================================= */
+
+function clearSearch() {
+
+    var input =
+        document.getElementById(
+            "searchInput"
+        );
+
+    input.value = "";
+
+    filterCollection();
+
+    input.focus();
+}
+
+
+/* =============================================
+   ESCAPE
+   ============================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closeImage();
+        }
+
+    }
+);
+
+</script>
+
+</div>
+
+</body>
+
+</html>
