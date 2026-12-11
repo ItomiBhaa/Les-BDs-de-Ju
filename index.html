@@ -57,13 +57,13 @@ iframe.active { display: block; }
 <body>
 
 <nav>
-    <button data-target="collec" class="active">📚 Ma collec</button>
-    <button data-target="achat">🛒 Ma liste d'achats</button>
+    <button data-target="collec" >📚 Ma collec</button>
+    <button data-target="achat" class="active">🛒 Ma liste d'achats</button>
 </nav>
 
 <main>
-    <iframe id="collec" class="active" src="Ma_collec.html" title="Ma collec"></iframe>
-    <iframe id="achat" src="Ma_liste_d'achats.html" title="Ma liste d'achats" loading="lazy"></iframe>
+    <iframe id="collec" src="Ma_collec.html" title="Ma collec" loading="lazy"></iframe>
+    <iframe id="achat" class="active"  src="Ma_liste_d'achats.html" title="Ma liste d'achats"></iframe>
 </main>
 
 <script>
