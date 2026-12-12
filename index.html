@@ -58,12 +58,12 @@ iframe.active { display: block; }
 
 <nav>
     <button data-target="collec" >📚 Ma collec</button>
-    <button data-target="achat" class="active">🛒 Ma liste d'achats</button>
+    <button data-target="souhait" class="active">🛒 Ma liste de souhaits</button>
 </nav>
 
 <main>
     <iframe id="collec" src="Ma_collec.html" title="Ma collec" loading="lazy"></iframe>
-    <iframe id="achat" class="active"  src="Ma_liste_d'achats.html" title="Ma liste d'achats"></iframe>
+    <iframe id="souhait" class="active"  src="Ma_liste_de_souhaits.html" title="Ma liste de souhaits"></iframe>
 </main>
 
 <script>
@@ -79,7 +79,7 @@ function show(id) {
 buttons.forEach(b => b.addEventListener("click", () => show(b.dataset.target)));
 
 const start = location.hash.slice(1);
-if (start === "collec" || start === "achat") show(start);
+if (start === "collec" || start === "souhait") show(start);
 </script>
 </body>
 </html>
